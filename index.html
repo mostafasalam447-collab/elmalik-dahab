@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملك الذهب | خبير الذهب والفوركس</title>
+<meta name="description" content="ملك الذهب — توصيات يومية على الذهب والفوركس، قنوات مخصصة، وشراكات بروكرات موثوقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0B0908;
+    --panel:#161009;
+    --panel-2:#1E160D;
+    --line:#3A2C15;
+    --gold:#E8C468;
+    --gold-bright:#F6E3A1;
+    --gold-deep:#A87C2A;
+    --cream:#EDE3CE;
+    --muted:#8C8172;
+    --danger:#C0563F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--void);
+    color:var(--cream);
+    font-family:'Tajawal',sans-serif;
+    line-height:1.75;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Reem Kufi',sans-serif;
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- background texture ---------- */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,196,104,0.10), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 110% 20%, rgba(168,124,42,0.10), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- crown divider (signature element) ---------- */
+  .crown-divider{
+    display:flex;align-items:center;justify-content:center;
+    gap:14px;margin:0 auto;padding:64px 0 40px;
+  }
+  .crown-divider .rule{height:1px;width:min(160px,20vw);background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);}
+  .crown-divider svg{width:26px;height:26px;flex-shrink:0;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,9,8,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;}
+  .brand span{font-family:'Reem Kufi',sans-serif;font-size:1.15rem;color:var(--gold-bright);}
+  .nav-links{display:flex;gap:28px;font-size:0.95rem;color:var(--muted);}
+  .nav-links a:hover{color:var(--gold);}
+  .cta-btn{
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+    color:#1a1206;font-weight:700;padding:10px 22px;border-radius:8px;
+    font-size:0.92rem;white-space:nowrap;
+    box-shadow:0 4px 18px rgba(232,196,104,0.25);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(232,196,104,0.35);}
+  .cta-ghost{
+    border:1px solid var(--gold-deep);color:var(--gold);
+    padding:10px 22px;border-radius:8px;font-size:0.92rem;font-weight:500;
+    transition:background .2s ease;
+  }
+  .cta-ghost:hover{background:rgba(232,196,104,0.08);}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);
+    padding:8px 12px;border-radius:8px;font-size:1rem;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;z-index:1;
+    padding:90px 0 60px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--gold);font-size:0.85rem;letter-spacing:1px;
+    border:1px solid var(--gold-deep);padding:6px 14px;border-radius:999px;
+    margin-bottom:24px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,5vw,4.2rem);
+    line-height:1.15;
+    background:linear-gradient(135deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:20px;
+  }
+  .hero p.lead{color:var(--cream);font-size:1.15rem;max-width:560px;margin-bottom:34px;opacity:0.9;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;}
+  .hero-figure{
+    position:relative;display:flex;justify-content:center;align-items:center;
+  }
+  .hero-figure .ring{
+    position:absolute;inset:0;margin:auto;width:340px;height:340px;
+    border:1px solid var(--line);border-radius:50%;
+    box-shadow:0 0 80px rgba(232,196,104,0.06) inset;
+  }
+  .hero-figure img{
+    width:300px;height:300px;object-fit:cover;border-radius:26px;
+    border:1px solid var(--gold-deep);
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  }
+  .stat-row{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:28px 0;
+  }
+  .stat-row .stat{text-align:center;border-inline-start:1px solid var(--line);padding:0 10px;}
+  .stat-row .stat:first-child{border-inline-start:none;}
+  .stat .num{font-family:'Reem Kufi',sans-serif;font-size:1.9rem;color:var(--gold-bright);}
+  .stat .label{font-size:0.8rem;color:var(--muted);margin-top:4px;}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;z-index:1;padding:20px 0 80px;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--gold-bright);margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:1.02rem;}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .about-grid p{color:var(--cream);opacity:0.9;margin-bottom:18px;}
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:16px;}
+  .checklist li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  }
+  .checklist li b{color:var(--gold);}
+  .checklist .mark{
+    flex-shrink:0;width:22px;height:22px;border-radius:6px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+    color:#1a1206;font-size:0.8rem;display:flex;align-items:center;justify-content:center;font-weight:700;
+    margin-top:2px;
+  }
+
+  /* ---------- cards / grid ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:28px;transition:transform .25s ease, border-color .25s ease;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .card:hover{transform:translateY(-4px);border-color:var(--gold-deep);}
+  .card .badge{
+    width:38px;height:38px;border-radius:10px;
+    background:rgba(232,196,104,0.1);border:1px solid var(--gold-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Reem Kufi',sans-serif;color:var(--gold);font-size:1.05rem;
+  }
+  .card h3{color:var(--gold-bright);font-size:1.15rem;}
+  .card p{color:var(--muted);font-size:0.95rem;flex-grow:1;}
+  .card .meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;}
+  .chip{
+    font-size:0.78rem;color:var(--gold);background:rgba(232,196,104,0.08);
+    border:1px solid var(--line);padding:4px 10px;border-radius:999px;
+  }
+  .card .link-row a{color:var(--gold-bright);font-size:0.9rem;font-weight:700;border-bottom:1px solid var(--gold-deep);}
+
+  /* ---------- highlight banner (multiplier / VIP) ---------- */
+  .banner{
+    background:linear-gradient(135deg,var(--panel-2),var(--panel));
+    border:1px solid var(--gold-deep);border-radius:20px;
+    padding:40px;display:grid;grid-template-columns:1.3fr 0.7fr;gap:32px;align-items:center;
+    margin-top:40px;
+  }
+  .banner h3{color:var(--gold-bright);font-size:1.5rem;margin-bottom:12px;}
+  .banner p{color:var(--cream);opacity:0.85;margin-bottom:8px;}
+  .banner .note{font-size:0.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:14px;}
+  .banner .side{text-align:center;}
+
+  /* ---------- brokers ---------- */
+  .broker-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:26px;display:flex;flex-direction:column;gap:12px;
+  }
+  .broker-card .top{display:flex;justify-content:space-between;align-items:center;}
+  .broker-card h3{color:var(--gold-bright);font-size:1.2rem;}
+  .broker-card ul{padding-inline-start:18px;color:var(--muted);font-size:0.92rem;display:flex;flex-direction:column;gap:6px;}
+  .broker-card .cta-btn{align-self:flex-start;margin-top:6px;}
+
+  /* ---------- social ---------- */
+  .social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .social-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px;display:flex;align-items:center;gap:16px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .social-card:hover{border-color:var(--gold-deep);transform:translateY(-3px);}
+  .social-card .icon{
+    width:44px;height:44px;border-radius:12px;flex-shrink:0;
+    background:rgba(232,196,104,0.08);border:1px solid var(--gold-deep);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .social-card .icon svg{width:20px;height:20px;stroke:var(--gold);}
+  .social-card b{color:var(--gold-bright);display:block;font-size:0.98rem;}
+  .social-card span{color:var(--muted);font-size:0.82rem;}
+
+  /* ---------- contact / support ---------- */
+  .support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .support-card{
+    background:var(--panel-2);border:1px solid var(--line);border-radius:16px;
+    padding:26px;text-align:center;
+  }
+  .support-card .handle{font-family:'Reem Kufi',sans-serif;color:var(--gold-bright);font-size:1.2rem;margin:10px 0;}
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    text-align:center;padding:70px 24px;border-radius:24px;
+    background:radial-gradient(ellipse at center, rgba(232,196,104,0.08), transparent 70%);
+    border:1px solid var(--line);
+  }
+  .final-cta h2{color:var(--gold-bright);font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px;}
+  .final-cta p{color:var(--muted);max-width:520px;margin:0 auto 32px;}
+  .final-cta .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .foot-grid h4{color:var(--gold);font-size:0.95rem;margin-bottom:16px;}
+  .foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .foot-grid ul a{color:var(--muted);font-size:0.9rem;}
+  .foot-grid ul a:hover{color:var(--gold);}
+  .foot-bottom{
+    text-align:center;color:var(--muted);font-size:0.85rem;
+    border-top:1px solid var(--line);padding-top:24px;
+  }
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .menu-toggle{display:block;}
+    .hero{grid-template-columns:1fr;padding-top:50px;}
+    .hero-figure{order:-1;}
+    .hero-figure img{width:220px;height:220px;}
+    .stat-row{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+    .stat-row .stat:nth-child(3){border-inline-start:none;}
+    .about-grid,.grid-3,.grid-2,.banner,.social-grid,.support-grid,.foot-grid{grid-template-columns:1fr;}
+    .banner{padding:28px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">
+      <img src="assets/logo.jpg" alt="ملك الذهب">
+      <span>ملك الذهب</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">من هو الملك</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#brokers">البروكرات</a>
+      <a href="#social">تواصل اجتماعي</a>
+      <a href="#contact">الدعم</a>
+    </div>
+    <a class="cta-btn" href="https://t.me/malek_eldahab" target="_blank" rel="noopener">انضم مجاناً</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow">👑 خبير الذهب والفوركس</span>
+      <h1>ملك الذهب</h1>
+      <p class="lead">
+        قناة عربية متخصصة في تحليل و توصيات الذهب والفوركس. تحليل يومي، صفقات مباشرة،
+        وقنوات مخصصة لكل مستوى تداول — من المبتدئ لصاحب رأس المال الكبير.
+      </p>
+      <div class="hero-ctas">
+        <a class="cta-btn" href="https://t.me/malek_eldahab" target="_blank" rel="noopener">انضم للقناة العامة</a>
+        <a class="cta-ghost" href="#services">استعرض الخدمات</a>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <div class="ring"></div>
+      <img src="assets/logo.jpg" alt="شعار ملك الذهب - أسد وتاج">
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stat-row">
+      <div class="stat"><div class="num">2–4</div><div class="label">صفقات يومية بالقناة العامة</div></div>
+      <div class="stat"><div class="num">200–300</div><div class="label">نقطة هدف الصفقة العامة</div></div>
+      <div class="stat"><div class="num">8–15</div><div class="label">صفقة سكالبينج يومياً</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">متابعة سوق الذهب</div></div>
+    </div>
+  </div>
+
+  <div class="crown-divider">
+    <span class="rule"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E8C468" stroke-width="1.5"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+    <span class="rule"></span>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">من نحن</span>
+      <h2>من هو ملك الذهب؟</h2>
+      <p>خبرة حقيقية في أسواق الذهب والعملات، مبنية على شفافية النتائج وإدارة صارمة للمخاطر — لا وعود فارغة، لا مبالغات.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>
+          "ملك الذهب" مشروع عربي متخصص في قراءة سوق الذهب (XAUUSD) والعملات الرئيسية،
+          يقدّم تحليلاً يومياً ثابتاً وصفقات موثّقة، مع التركيز على حماية رأس مال المتداول
+          قبل السعي وراء الربح.
+        </p>
+        <p>
+          الفكرة بسيطة: مرجع عربي موثوق يرافق المتداول خطوة بخطوة — من فهم حركة السوق،
+          إلى إدارة الصفقة، إلى بناء خطة رأس مال تناسب حجم حسابه الحقيقي.
+        </p>
+      </div>
+      <ul class="checklist">
+        <li><span class="mark">✓</span><div><b>لايف يومي صباحي</b> لتحليل السوق وتحديد المناطق الرئيسية لجلستي أوروبا وأمريكا</div></li>
+        <li><span class="mark">✓</span><div><b>لايف صفقات</b> مباشر يومين في الأسبوع</div></li>
+        <li><span class="mark">✓</span><div><b>تحديث مسائي</b> بعد إغلاق السوق الأمريكي وقبل بداية الجلسة الآسيوية</div></li>
+        <li><span class="mark">✓</span><div><b>مواعيد الصفقات</b> عادة بين الساعة 10 صباحاً و2 مساءً بتوقيت القاهرة</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="crown-divider">
+    <span class="rule"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E8C468" stroke-width="1.5"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+    <span class="rule"></span>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">خدماتنا</span>
+      <h2>منظومة متكاملة لكل متداول</h2>
+      <p>من القناة المجانية إلى الإدارة الكاملة للحساب — اختر ما يناسب أسلوبك ورأس مالك.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge">1</div>
+        <h3>القناة العامة</h3>
+        <p>صفقات مجانية على مدار اليوم بهدف واحد وستوب ثابت، مع مشاركة نتائج التوصيات والمشتركين.</p>
+        <div class="meta"><span class="chip">مجانية</span><span class="chip">1–2 صفقة يومياً</span></div>
+        <div class="link-row"><a href="https://t.me/malek_eldahab" target="_blank" rel="noopener">انضم الآن ←</a></div>
+      </div>
+
+      <div class="card">
+        <div class="badge">2</div>
+        <h3>لايف تحليل الذهب اليومي</h3>
+        <p>بث مباشر عند إغلاق السوق لتحديد مناطق الذهب المهمة والاتجاه المتوقع، بالإضافة لمناطق السكالبينج.</p>
+        <div class="meta"><span class="chip">يومياً</span><span class="chip">محاضرة كل سبت</span></div>
+        <div class="link-row"><a href="https://t.me/malek_eldahab" target="_blank" rel="noopener">شاهد اللايف ←</a></div>
+      </div>
+
+      <div class="card">
+        <div class="badge">3</div>
+        <h3>قناة السكالبينج</h3>
+        <p>صفقات ذهب قصيرة، ستوب 40 نقطة كحد أقصى، بمعدل 8–15 صفقة يومياً على مدار 24 ساعة طوال الأسبوع.</p>
+        <div class="meta"><span class="chip">مجانية عبر البروكرات الشريكة</span></div>
+        <div class="link-row"><a href="#brokers">شروط الانضمام ←</a></div>
+      </div>
+
+      <div class="card">
+        <div class="badge">4</div>
+        <h3>القناة الخاصة VIP</h3>
+        <p>صفقات ذهب وعملات متوسطة المدى مع متابعة دخول وخروج لحظية طوال اليوم ودعم خاص للمشترك.</p>
+        <div class="meta"><span class="chip">اشتراك شهري 100$</span><span class="chip">4–5 صفقات يومياً</span></div>
+        <div class="link-row"><a href="#contact">استفسر عن الاشتراك ←</a></div>
+      </div>
+
+      <div class="card">
+        <div class="badge">5</div>
+        <h3>خطة إدارة رأس المال</h3>
+        <p>خدمة مجانية: أرسل حجم حسابك والعملات التي تتداول عليها، ونضع لك خطة إدارة رأس مال مناسبة.</p>
+        <div class="meta"><span class="chip">مجانية</span></div>
+        <div class="link-row"><a href="#contact">اطلب خطتك ←</a></div>
+      </div>
+
+      <div class="card">
+        <div class="badge">6</div>
+        <h3>خدمة إدارة الحسابات</h3>
+        <p>إيداعك يبقى داخل حسابك الشخصي، وإدارة القرار تتم من فريق ملك الذهب وفق خطة معلنة، وكل صفقة بهدف وستوب واضحين.</p>
+        <div class="meta"><span class="chip">تواصل مع الدعم للتفاصيل</span></div>
+        <div class="link-row"><a href="#contact">تواصل الآن ←</a></div>
+      </div>
+    </div>
+
+    <!-- Education channel -->
+    <div class="banner">
+      <div>
+        <h3>القناة التعليمية المجانية</h3>
+        <p>محاضرات في أساسيات سوق الفوركس، بالإضافة لتسجيلات المحاضرات الأسبوعية التي تُعرض مباشرة على القناة العامة كل يوم أحد.</p>
+        <div class="link-row"><a href="https://t.me/elmalek_education/19" target="_blank" rel="noopener">شاهد أول محاضرة ←</a></div>
+      </div>
+      <div class="side">
+        <a class="cta-btn" href="https://t.me/elmalek_education" target="_blank" rel="noopener">انضم للقناة التعليمية</a>
+      </div>
+    </div>
+
+    <!-- Multiplier channel -->
+    <div class="banner">
+      <div>
+        <h3>قناة المضاعفات</h3>
+        <p>قناة مخصصة لمضاعفة الحسابات عبر إعادة استثمار الأرباح التراكمية وفق استراتيجية "الملك"، بحد أدنى للإيداع 2000$ عبر وكالة Exness المعتمدة.</p>
+        <div class="note">هذه استراتيجية عالية المخاطر تعتمد على تسلسل صفقات رابحة متتالية — النتائج المستهدفة غير مضمونة وتتأثر بظروف السوق.</div>
+      </div>
+      <div class="side">
+        <a class="cta-btn" href="https://one.exnessonelink.com/boarding/sign-up/a/12xxy1ouau?lng=ar" target="_blank" rel="noopener">سجّل عبر Exness</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="crown-divider">
+    <span class="rule"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E8C468" stroke-width="1.5"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+    <span class="rule"></span>
+  </div>
+
+  <!-- BROKERS -->
+  <section id="brokers" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">شركات الوساطة</span>
+      <h2>البروكرات الشريكة</h2>
+      <p>افتح حسابك عبر أي من الوكالات التالية للاستفادة من قنوات ملك الذهب المجانية.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="broker-card">
+        <div class="top"><h3>GTC — Global Trade Capital</h3><span class="chip">تأسست 2006</span></div>
+        <ul>
+          <li>مرخصة من هيئة الأوراق المالية والسلع الإماراتية، بتأمين 50 مليون درهم</li>
+          <li>حساب ضمان 10 مليون دولار لدى البنك المركزي الإماراتي</li>
+          <li>تراخيص إضافية: دبي (988925)، ASIC الأسترالي، موريشيوس، فانواتو، سانت فنسنت، FDRC البريطانية</li>
+          <li>تنفيذ STP/ECN بدون إعادة تسعير، حسابات إسلامية 100%</li>
+          <li>شريك رسمي لناسداك، وفائزة بجائزة أفضل سبريد 2022</li>
+        </ul>
+        <a class="cta-btn" href="https://mygtcportal.com/getview?view=register&token=28vgowww82owwwww" target="_blank" rel="noopener">افتح حساب GTC</a>
+      </div>
+
+      <div class="broker-card">
+        <div class="top"><h3>JustMarkets</h3><span class="chip">تأسست 2012</span></div>
+        <ul>
+          <li>أكثر من 3 مليون عميل في أكثر من 160 دولة</li>
+          <li>تراخيص CySEC، FSCA، FSC، FSA، BVI ومعايير PCI DSS</li>
+          <li>رافعة مالية حتى 1:3000، سبريد ذهب من ~2.8 نقطة</li>
+          <li>سكالبينج وهيدجنج وتداول الأخبار مع تنفيذ سوقي، حسابات إسلامية بدون سواب</li>
+        </ul>
+        <p style="font-size:0.85rem;color:var(--muted)">التسجيل عبر وكالة ملك الذهب، ثم إرسال تأكيد التفعيل للدعم.</p>
+        <a class="cta-btn" href="https://one.justmarkets.link/a/twxsrg0h26" target="_blank" rel="noopener">افتح حساب JustMarkets</a>
+      </div>
+
+      <div class="broker-card">
+        <div class="top"><h3>One Royal</h3><span class="chip">حد أدنى 500$</span></div>
+        <ul><li>وكالة معتمدة لقناة السكالبينج المجانية</li></ul>
+        <a class="cta-btn" href="https://vc.cabinet.oneroyal.com/ar/links/go/7065" target="_blank" rel="noopener">افتح حساب One Royal</a>
+      </div>
+
+      <div class="broker-card">
+        <div class="top"><h3>PU Prime</h3><span class="chip">حد أدنى 500$</span></div>
+        <ul><li>وكالة معتمدة لقناة السكالبينج المجانية</li></ul>
+        <a class="cta-btn" href="https://ar.puprime.partners/forex-trading-account/?affid=7384402" target="_blank" rel="noopener">افتح حساب PU Prime</a>
+      </div>
+
+      <div class="broker-card">
+        <div class="top"><h3>GIV Trade</h3><span class="chip">بونص 25%</span></div>
+        <ul><li>بونص تداول حقيقي 25% + وصول مجاني لقناة السكالبينج</li></ul>
+        <a class="cta-btn" href="https://accounts.giv.trade/ar/links/go/540" target="_blank" rel="noopener">افتح حساب GIV Trade</a>
+      </div>
+
+      <div class="broker-card">
+        <div class="top"><h3>DUPOIN</h3><span class="chip">قناة السكالبينج</span></div>
+        <ul><li>وكالة بديلة لتفعيل الوصول لقناة السكالبينج مجاناً</li></ul>
+        <a class="cta-btn" href="https://m.dupoin.vip/6g213JrJv" target="_blank" rel="noopener">افتح حساب DUPOIN</a>
+      </div>
+    </div>
+
+    <p style="margin-top:24px;color:var(--muted);font-size:0.88rem;">
+      بعد فتح الحساب والإيداع، أرسل تأكيد التسجيل إلى الدعم <a href="https://t.me/scalping_suport" target="_blank" rel="noopener" style="color:var(--gold)">@scalping_suport</a> لتفعيل عضويتك في قناة السكالبينج. إيداع 1000$ أو أكثر يمنحك خصماً على الاشتراك الخاص.
+    </p>
+  </section>
+
+  <div class="crown-divider">
+    <span class="rule"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E8C468" stroke-width="1.5"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+    <span class="rule"></span>
+  </div>
+
+  <!-- SOCIAL -->
+  <section id="social" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">تابعنا</span>
+      <h2>منصات التواصل</h2>
+      <p>كل قنوات ملك الذهب في مكان واحد.</p>
+    </div>
+    <div class="social-grid">
+      <a class="social-card" href="https://t.me/malek_eldahab" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 2L2 10l7 3 2 7 3-4 5 4z" stroke-width="1.5"/></svg></span>
+        <div><b>القناة العامة</b><span>توصيات يومية مجانية</span></div>
+      </a>
+      <a class="social-card" href="https://t.me/elmalek_education" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 2L2 10l7 3 2 7 3-4 5 4z" stroke-width="1.5"/></svg></span>
+        <div><b>القناة التعليمية</b><span>محاضرات ودروس مجانية</span></div>
+      </a>
+      <a class="social-card" href="https://whatsapp.com/channel/0029VbBlf17It5ro8SZYED0Y" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.3 7.6L3 20l1-5.6A8.5 8.5 0 1121 11.5z" stroke-width="1.5"/></svg></span>
+        <div><b>قناة واتساب</b><span>تنبيهات ومتابعة إضافية</span></div>
+      </a>
+      <a class="social-card" href="https://www.instagram.com/malik_aldahab?igsh=NTd0ZDg3bnhrNDY0" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke-width="1.5"/></svg></span>
+        <div><b>انستجرام القناة</b><span>نتائج وتحديثات</span></div>
+      </a>
+      <a class="social-card" href="https://www.instagram.com/peter_.mamdoh?igsh=OHlyMDNwMWNxMjVx" target="_blank" rel="noopener">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke-width="1.5"/></svg></span>
+        <div><b>انستجرام المالك</b><span>الحساب الشخصي</span></div>
+      </a>
+    </div>
+  </section>
+
+  <div class="crown-divider">
+    <span class="rule"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#E8C468" stroke-width="1.5"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8z"/></svg>
+    <span class="rule"></span>
+  </div>
+
+  <!-- CONTACT / SUPPORT -->
+  <section id="contact" class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">الدعم</span>
+      <h2>تواصل معنا</h2>
+      <p>للاستفسار عن الاشتراكات، خطط إدارة رأس المال، أو خطوات فتح الحسابات.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card">
+        <div>الدعم العام للقناة</div>
+        <div class="handle">@el_malek001</div>
+        <a class="cta-btn" href="https://t.me/el_malek001" target="_blank" rel="noopener">راسل الدعم</a>
+      </div>
+      <div class="support-card">
+        <div>دعم قناة السكالبينج</div>
+        <div class="handle">@scalping_suport</div>
+        <a class="cta-btn" href="https://t.me/scalping_suport" target="_blank" rel="noopener">راسل الدعم</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="final-cta">
+      <h2>جاهز تبدأ رحلتك مع الملك؟</h2>
+      <p>انضم الآن لقناة ملك الذهب واحصل على توصياتك اليومية مجاناً — الخطوة الأولى لا تكلفك شيئاً.</p>
+      <div class="row">
+        <a class="cta-btn" href="https://t.me/malek_eldahab" target="_blank" rel="noopener">انضم للقناة الآن</a>
+        <a class="cta-ghost" href="https://t.me/el_malek001" target="_blank" rel="noopener">تواصل مع الدعم</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:14px;"><img src="assets/logo.jpg" alt="ملك الذهب" style="width:36px;height:36px;"><span>ملك الذهب</span></div>
+      <p style="color:var(--muted);font-size:0.9rem;max-width:320px;">
+        منصتك العربية لتحليل وتوصيات الذهب والفوركس — تحليل يومي، صفقات موثقة، وشراكات بروكرات مرخصة.
+      </p>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#about">من هو الملك</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#brokers">البروكرات</a></li>
+        <li><a href="#contact">الدعم</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تابعنا</h4>
+      <ul>
+        <li><a href="https://t.me/malek_eldahab" target="_blank" rel="noopener">تليجرام</a></li>
+        <li><a href="https://www.instagram.com/malik_aldahab?igsh=NTd0ZDg3bnhrNDY0" target="_blank" rel="noopener">انستجرام</a></li>
+        <li><a href="https://whatsapp.com/channel/0029VbBlf17It5ro8SZYED0Y" target="_blank" rel="noopener">واتساب</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">جميع الحقوق محفوظة © 2026 ملك الذهب</div>
+</footer>
+
+</body>
+</html>
